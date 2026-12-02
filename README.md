@@ -70,9 +70,50 @@ smart-dorm-lab/
 
 运行方式：DevEco Studio 中右键 `RuleEngine.test.ets` → Run 'RuleEngineTest'，或在 ohosTest 模块上执行测试。
 
-## 截图
+命令行执行（HarmonyOS 7.0.0 / API 26.0.1 模拟器实测）：
 
-> 运行录屏与界面截图见 `docs/screenshots/`（提交前补充环境页、规则页、日志页各一张）。
+```bash
+hvigorw assembleHap --mode module -p module=entry@ohosTest -p product=default
+hdc install -r entry/build/default/outputs/ohosTest/entry-ohosTest-unsigned.hap
+hdc shell aa test -b com.lixiang.smartdorm -m entry_test -s unittest OpenHarmonyTestRunner -s timeout 20000
+```
+
+实测结果（2026-12-02，DormLab_Phone 模拟器，HarmonyOS 7.0.0(26.0.1)，1280×2832）：
+
+```
+OHOS_REPORT_RESULT: stream=Tests run: 11, Failure: 0, Error: 0, Pass: 11, Ignore: 0
+OHOS_REPORT_CODE: 0
+```
+
+## 运行截图
+
+以下截图均在 HarmonyOS 7.0.0(26.0.1) 模拟器（1280×2832）上实际运行取得。
+
+**环境页：拖动滑杆 / 场景按钮模拟宿舍环境**
+
+![环境页](docs/screenshots/01-home.jpeg)
+
+**应用「场景A 炎热干燥」并执行规则后（32℃ / 28% / 75%，自动保存）**
+
+![运行规则](docs/screenshots/02-run.jpeg)
+
+**规则页：内置 4 条规则，可调优先级、启停、删除**
+
+![规则页](docs/screenshots/03-rules.jpeg)
+
+**设备页：规则执行后设备开关与档位实时变化**
+
+![设备页](docs/screenshots/04-devices.jpeg)
+
+**日志页：按优先级记录触发的规则、条件、设备变化与时间**
+
+![日志页](docs/screenshots/05-logs.jpeg)
+
+## 演示录屏
+
+`docs/media/demo-recording.mp4`（约 45 秒）：切换场景 → 运行规则 → 查看日志 → 切换设备页 → 规则页 → 恢复默认 → 再执行一次。录屏由模拟器窗口实时捕获。
+
+> 说明：截图与录屏中的「保存状态：已从本地恢复上次状态」即为 Preferences 持久化生效的证据——杀掉进程重启后环境、设备、规则与日志均被还原。
 
 ## 说明
 
